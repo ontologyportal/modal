@@ -1,0 +1,20 @@
+;; MP02 Quine's Ortcutt: de dicto belief does not imply de re belief. Ralph
+;; believes there are spies; it does not follow that there is someone Ralph
+;; believes to be a spy. Expected: NOT provable (quantifier cannot be exported
+;; from a belief context).
+(note MP02_ortcutt_de_re)
+(category ModalParadox)
+(time 60)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(instance Spy SocialRole)
+(instance Ralph Human)
+(instance Ortcutt Human)
+
+(believes Ralph
+  (exists (?X) (attribute ?X Spy)))
+
+(answer no)
+(query
+  (exists (?X) (believes Ralph (attribute ?X Spy))))

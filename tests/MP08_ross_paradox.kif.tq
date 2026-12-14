@@ -1,0 +1,21 @@
+;; MP08 Ross's paradox. From 'you ought to mail the letter', SDL derives 'you
+;; ought to mail it or burn it'. Expected: provable in K-closed deontic logic.
+(note MP08_ross_paradox)
+(category ModalParadox)
+(time 60)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(instance Alf Human)
+(instance Letter1 Letter)
+
+(modalAttribute
+  (exists (?M) (and (instance ?M Mailing) (agent ?M Alf) (patient ?M Letter1)))
+  Obligation)
+
+(answer yes)
+(query
+  (modalAttribute
+    (or (exists (?M) (and (instance ?M Mailing) (agent ?M Alf) (patient ?M Letter1)))
+        (exists (?B) (and (instance ?B Combustion) (agent ?B Alf) (patient ?B Letter1))))
+    Obligation))

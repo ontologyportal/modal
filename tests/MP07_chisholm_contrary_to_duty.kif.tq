@@ -1,0 +1,42 @@
+;; MP07 Chisholm's contrary-to-duty paradox in standard deontic logic. Jones
+;; ought to go help; if he goes he ought to tell; if he doesn't go he ought not
+;; tell; he doesn't go. SDL derives both O(tell) and O(not tell). Expected:
+;; provable, which shows the paradox.
+(note MP07_chisholm_contrary_to_duty)
+(category ModalParadox)
+(time 120)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(instance Jones Human)
+(instance JonesNeighbors Group)
+
+;; O(go)
+(modalAttribute
+  (exists (?G) (and (instance ?G Translocation) (agent ?G Jones) (destination ?G JonesNeighbors)))
+  Obligation)
+
+;; O(go -> tell)
+(modalAttribute
+  (=> (exists (?G) (and (instance ?G Translocation) (agent ?G Jones) (destination ?G JonesNeighbors)))
+      (exists (?T) (and (instance ?T Communication) (agent ?T Jones) (destination ?T JonesNeighbors))))
+  Obligation)
+
+;; not go -> O(not tell)
+(=> (not (exists (?G) (and (instance ?G Translocation) (agent ?G Jones) (destination ?G JonesNeighbors))))
+    (modalAttribute
+      (not (exists (?T) (and (instance ?T Communication) (agent ?T Jones) (destination ?T JonesNeighbors))))
+      Obligation))
+
+;; not go
+(not (exists (?G) (and (instance ?G Translocation) (agent ?G Jones) (destination ?G JonesNeighbors))))
+
+(answer yes)
+(query
+  (and
+    (modalAttribute
+      (exists (?T) (and (instance ?T Communication) (agent ?T Jones) (destination ?T JonesNeighbors)))
+      Obligation)
+    (modalAttribute
+      (not (exists (?T) (and (instance ?T Communication) (agent ?T Jones) (destination ?T JonesNeighbors))))
+      Obligation)))

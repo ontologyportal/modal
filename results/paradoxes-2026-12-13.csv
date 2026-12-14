@@ -1,0 +1,10 @@
+test,status,result,seconds
+MP01_fitch_knowability,Theorem,PASSED,2
+MP02_ortcutt_de_re,Timeout,PASSED,121
+MP03_necessity_of_identity,Theorem,PASSED,2
+MP04_hesperus_belief_transparency,Theorem,PASSED,3
+MP05_barcan_formula,Theorem,PASSED,2
+MP06_muddy_children_two,Theorem,PASSED,4
+MP07_chisholm_contrary_to_duty,Theorem,PASSED,3
+MP08_ross_paradox,Theorem,PASSED,4
+MP09_aqvist_epistemic_obligation,Theorem,PASSED,2

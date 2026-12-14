@@ -1,0 +1,16 @@
+;; MP03 Necessity of identity (Kripke; Chrysippus' Dion/Theon). With rigid
+;; constants, Hesperus = Phosphorus is necessary. Expected: provable when terms
+;; are rigid; a test of how the translation treats constants across worlds.
+(note MP03_necessity_of_identity)
+(category ModalParadox)
+(time 60)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(instance EveningStar AstronomicalBody)
+(instance MorningStar AstronomicalBody)
+(equal EveningStar MorningStar)
+
+(answer yes)
+(query
+  (modalAttribute (equal EveningStar MorningStar) Necessity))

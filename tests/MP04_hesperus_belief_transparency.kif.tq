@@ -1,0 +1,25 @@
+;; MP04 Frege's puzzle: does identity license substitution inside belief?
+;; With rigid constants (the possible-worlds translation makes every
+;; individual constant rigid) an identity true at the actual world is true at
+;; every world, so a belief about the evening star is a belief about the
+;; morning star: belief is transparent and Frege's puzzle cannot be stated.
+;; Asserting the belief about one and denying it about the other is
+;; inconsistent.  Expected: provable (substitution goes through).  Compare
+;; MP03, where substitution under Necessity goes through for the same reason.
+(note MP04_hesperus_belief_transparency)
+(category ModalParadox)
+(time 60)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(instance EveningStar AstronomicalBody)
+(instance MorningStar AstronomicalBody)
+(instance Venus AstronomicalBody)
+(instance AncientAstronomer Human)
+(equal EveningStar MorningStar)
+
+(believes AncientAstronomer (equal EveningStar Venus))
+
+(answer yes)
+(query
+  (believes AncientAstronomer (equal MorningStar Venus)))

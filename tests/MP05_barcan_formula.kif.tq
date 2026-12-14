@@ -1,0 +1,15 @@
+;; MP05 Barcan formula. Valid with constant domains, invalid with varying
+;; (increasing) domains. Expected answer depends on the domain semantics the
+;; THF embedding uses; set (answer ...) to match your configuration.
+(note MP05_barcan_formula)
+(category ModalParadox)
+(time 60)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(instance Perishable InternalAttribute)
+
+(answer yes)
+(query
+  (=> (forall (?X) (modalAttribute (attribute ?X Perishable) Necessity))
+      (modalAttribute (forall (?X) (attribute ?X Perishable)) Necessity)))

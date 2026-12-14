@@ -1,0 +1,24 @@
+;; MP09 Aqvist's paradox of epistemic obligation. The guard ought to know that
+;; a robbery happened; knowledge is factive; so the robbery ought to happen.
+;; Deontic + epistemic. Expected: provable, which shows the paradox.
+(note MP09_aqvist_epistemic_obligation)
+(category ModalParadox)
+(time 120)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(instance Guard Human)
+(instance Bank1 Organization)
+
+(modalAttribute
+  (knows Guard (exists (?R) (and (instance ?R Robbing) (patient ?R Bank1))))
+  Obligation)
+
+;; Factivity as a theorem, so it holds in every deontically ideal world
+(forall (?A ?P) (=> (knows ?A ?P) ?P))
+
+(answer yes)
+(query
+  (modalAttribute
+    (exists (?R) (and (instance ?R Robbing) (patient ?R Bank1)))
+    Obligation))

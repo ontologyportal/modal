@@ -1,0 +1,38 @@
+;; MP06 Muddy children, two-child version, from child A's point of view after
+;; round one. Multi-agent epistemic reasoning needing closure of knows under
+;; modus ponens. Expected: A knows A is muddy.
+(note MP06_muddy_children_two)
+(category ModalParadox)
+(time 120)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(instance Muddy VisualAttribute)
+(instance ChildA HumanChild)
+(instance ChildB HumanChild)
+
+;; Both are muddy; each sees the other
+(attribute ChildA Muddy)
+(attribute ChildB Muddy)
+(knows ChildA (attribute ChildB Muddy))
+(knows ChildB (attribute ChildA Muddy))
+
+;; Public announcement: at least one is muddy; A knows that B heard it
+(knows ChildA (or (attribute ChildA Muddy) (attribute ChildB Muddy)))
+(knows ChildA (knows ChildB (or (attribute ChildA Muddy) (attribute ChildB Muddy))))
+
+;; A knows: if A were clean, B would see that and conclude B is muddy
+(knows ChildA
+  (=> (not (attribute ChildA Muddy))
+      (knows ChildB (attribute ChildB Muddy))))
+
+;; Round one: B did not step forward, and A saw that
+(knows ChildA (not (knows ChildB (attribute ChildB Muddy))))
+
+;; Closure of knowledge under modus ponens (axiom K, in case the translation doesn't supply it)
+(forall (?AG ?P ?Q)
+  (=> (and (knows ?AG (=> ?P ?Q)) (knows ?AG ?P))
+      (knows ?AG ?Q)))
+
+(answer yes)
+(query (knows ChildA (attribute ChildA Muddy)))

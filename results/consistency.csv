@@ -1,0 +1,12 @@
+test,no_conjecture_status
+M01_necessity_implies_truth,Timeout
+M02_possibility_not_truth,Timeout
+M03_knowledge_is_factive,Timeout
+M04_belief_not_factive,Timeout
+M05_knowledge_distributes_over_and,Timeout
+M06_obligation_implies_permission,Timeout
+M07_holds_during_not_now,Timeout
+M08_nested_knowledge,Timeout
+M09_knowledge_closed_under_known_rules,Timeout
+M10_belief_does_not_imply_knowledge,Timeout
+M11_TQM10_area51_obligation,Timeout

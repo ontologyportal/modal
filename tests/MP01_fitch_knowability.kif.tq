@@ -1,0 +1,29 @@
+;; MP01 Fitch's knowability paradox. Alethic + epistemic, propositional
+;; quantification. If every truth is knowable by someone, every truth is known
+;; by someone. Expected: provable in normal modal logic K with factivity.
+(note MP01_fitch_knowability)
+(category ModalParadox)
+(time 120)
+(holUseModals true)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+;; Knowability principle: every truth is possibly known by some agent
+(forall (?P)
+  (=> ?P
+      (modalAttribute
+        (exists (?A) (knows ?A ?P))
+        Possibility)))
+
+;; Knowledge distributes over conjunction
+(forall (?A ?P ?Q)
+  (=> (knows ?A (and ?P ?Q))
+      (and (knows ?A ?P) (knows ?A ?Q))))
+
+;; Factivity (also in Merge.kif via truth; restated with a bare formula variable)
+(forall (?A ?P)
+  (=> (knows ?A ?P) ?P))
+
+(answer yes)
+(query
+  (forall (?P)
+    (=> ?P (exists (?A) (knows ?A ?P)))))
