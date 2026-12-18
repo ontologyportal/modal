@@ -2,7 +2,9 @@
 
 Test questions for the possible-worlds (Kripke) THF translation in sigma-rs
 (`crates/core/src/trans/lower_modal.rs`).  Each test turns the translation on
-with `(holUseModals true)` and loads `Merge.kif` and `Mid-level-ontology.kif`.
+with `(holUseModals true)` and loads `Merge.kif` and `Mid-level-ontology.kif`;
+MP02, MP05 and MP06 also load `modal_terms.kif`, which defines the SUMO terms
+they use that SUMO lacks (`Spy`, `Perishable`, `Muddy`).
 
 | test | checks | expected |
 |---|---|---|
@@ -72,7 +74,7 @@ miners paradox, and the knower paradox.
 then times out.
 
 ```bash
-sumo -q --db modal.lmdb load -f ~/workspace/sumo/Merge.kif -f ~/workspace/sumo/Mid-level-ontology.kif
+sumo -q --db modal.lmdb load -f ~/workspace/sumo/Merge.kif -f ~/workspace/sumo/Mid-level-ontology.kif -f modal_terms.kif
 sumo -q --db modal.lmdb test --backend subprocess --vampire-portfolio --timeout 60 tests/
 ```
 

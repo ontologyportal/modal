@@ -7,7 +7,7 @@
 (holUseModals true)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
-(instance Perishable InternalAttribute)
+(file modal_terms.kif)
 
 (answer yes)
 (query

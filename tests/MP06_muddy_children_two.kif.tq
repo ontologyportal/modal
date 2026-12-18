@@ -7,7 +7,7 @@
 (holUseModals true)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
-(instance Muddy VisualAttribute)
+(file modal_terms.kif)
 (instance ChildA HumanChild)
 (instance ChildB HumanChild)
 

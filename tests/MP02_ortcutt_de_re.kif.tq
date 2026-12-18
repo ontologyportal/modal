@@ -8,7 +8,7 @@
 (holUseModals true)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
-(instance Spy SocialRole)
+(file modal_terms.kif)
 (instance Ralph Human)
 (instance Ortcutt Human)
 

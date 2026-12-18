@@ -1,0 +1,63 @@
+;; modal_terms.kif -- SUMO terms used by the modal paradox tests (MP02, MP05,
+;; MP06) that SUMO does not define.  Load it with Merge.kif and
+;; Mid-level-ontology.kif.
+
+;; Spy (MP02, Quine's Ortcutt)
+(instance Spy SocialRole)
+(relatedInternalConcept Spy Espionage)
+(documentation Spy EnglishWrittenLanguage "The &%SocialRole of a &%Human who
+secretly gathers information about an &%Organization or a &%Nation for
+another, i.e. who is an &%agent of &%Espionage.")
+(termFormat EnglishWrittenLanguage Spy "spy")
+
+(=>
+  (attribute ?PERSON Spy)
+  (instance ?PERSON Human))
+
+(=>
+  (attribute ?PERSON Spy)
+  (exists (?SPYING)
+    (and
+      (instance ?SPYING Espionage)
+      (agent ?SPYING ?PERSON))))
+
+;; Perishable (MP05, the Barcan formula)
+(instance Perishable InternalAttribute)
+(relatedInternalConcept Perishable ChemicalDecomposition)
+(documentation Perishable EnglishWrittenLanguage "An &%InternalAttribute of an
+&%Object, such as fresh food, that is likely to decay, i.e. to be the &%patient
+of a &%ChemicalDecomposition, within a short time unless it is preserved.")
+(termFormat EnglishWrittenLanguage Perishable "perishable")
+
+(=>
+  (attribute ?OBJ Perishable)
+  (instance ?OBJ Object))
+
+(=>
+  (attribute ?OBJ Perishable)
+  (modalAttribute
+    (exists (?DECAY)
+      (and
+        (instance ?DECAY ChemicalDecomposition)
+        (patient ?DECAY ?OBJ)))
+    Likely))
+
+;; Muddy (MP06, the muddy children)
+(instance Muddy VisualAttribute)
+(relatedInternalConcept Muddy Dirty)
+(documentation Muddy EnglishWrittenLanguage "A &%VisualAttribute of an
+&%Object whose surface is visibly covered in places with mud: wet &%Soil
+touching it.")
+(termFormat EnglishWrittenLanguage Muddy "muddy")
+
+(=>
+  (attribute ?OBJ Muddy)
+  (instance ?OBJ Object))
+
+(=>
+  (attribute ?OBJ Muddy)
+  (exists (?MUD)
+    (and
+      (instance ?MUD Soil)
+      (attribute ?MUD Wet)
+      (meetsSpatially ?MUD ?OBJ))))
